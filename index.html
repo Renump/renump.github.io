@@ -3,17 +3,944 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content=" - Renu Mp python  Traainer.">
+    <meta name="theme-color" content="#0ea5a5">
+    <style>
+        /* ========================================
+           CSS VARIABLES & RESET
+           ======================================== */
+        :root {
+            --success-color: #097509;
+            --success-dark: #0d9090;
+            --secondary-color: #0951e0;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border-color: #09ef10;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --radius: 0.5rem;
+            --radius-lg: 1rem;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--text-dark);
+            background-color: #faf7f7;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ========================================
+           NAVIGATION & HEADER
+           ======================================== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-md) var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            color: var(--primary-color);
+            outline: none;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a:focus::after {
+            width: 100%;
+        }
+
+        /* Mobile nav toggle (hidden by default) */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 0.35rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: var(--spacing-xs);
+        }
+
+        .nav-toggle span {
+            width: 24px;
+            height: 2px;
+            background-color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        /* ========================================
+           MAIN CONTENT LAYOUT
+           ======================================== */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        section {
+            padding: var(--spacing-xl) var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-md);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            position: relative;
+            padding-bottom: var(--spacing-md);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: var(--spacing-md);
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover,
+        a:focus {
+            color: var(--primary-dark);
+            outline: none;
+        }
+
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-dark);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .hero-contact {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .contact-item a {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-lg);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            gap: var(--spacing-xs);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: rgb(2, 16, 80);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            outline: 2px solid transparent;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:focus {
+            background-color: #0a023a;
+            outline: 2px solid transparent;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* ========================================
+           ABOUT SECTION
+           ======================================== */
+        .about-content {
+            background-color: var(--secondary-color);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .about-content p {
+            margin-bottom: 0;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* ========================================
+           SKILLS SECTION
+           ======================================== */
+        .skills-container {
+            display: grid;
+            gap: var(--spacing-lg);
+        }
+
+        .skill-category {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 0;
+            font-size: 1.1rem;
+        }
+
+        .skill-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .skill-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--spacing-xs) var(--spacing-md);
+            background-color: rgba(14, 165, 165, 0.1);
+            color: var(--primary-color);
+            border: 1px solid rgba(14, 165, 165, 0.3);
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .skill-chip:hover,
+        .skill-chip:focus {
+            background-color: rgba(14, 165, 165, 0.2);
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        /* ========================================
+           EXPERIENCE SECTION
+           ======================================== */
+        .experience-item {
+            background-color: var(--secondary-color);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-lg);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .experience-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .experience-header {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .experience-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .experience-company {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .experience-duration {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .experience-list {
+            list-style: none;
+            margin: var(--spacing-md) 0;
+        }
+
+        .experience-list li {
+            padding-left: var(--spacing-lg);
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .experience-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .experience-highlight {
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(14, 165, 165, 0.2);
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* ========================================
+           EDUCATION SECTION
+           ======================================== */
+        .education-item {
+            padding: var(--spacing-lg);
+            background-color: var(--secondary-color);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-lg);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .education-degree {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .education-institution {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .education-period {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .education-subtitle {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* ========================================
+           CERTIFICATIONS SECTION
+           ======================================== */
+        .certification-item {
+            padding: var(--spacing-lg);
+            background-color: var(--secondary-color);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-lg);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .certification-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .certification-provider {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .certification-list {
+            list-style: none;
+            color: var(--text-dark);
+        }
+
+        .certification-list li {
+            padding-left: var(--spacing-lg);
+            margin-bottom: var(--spacing-xs);
+            position: relative;
+        }
+
+        .certification-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* ========================================
+           FOOTER & CONTACT
+           ======================================== */
+        footer {
+            background-color: var(--primary-color);
+            padding: var(--spacing-lg) var(--spacing-md);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .footer-contact-label {
+            color: var(--success-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .footer-contact-value {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgb(1, 251, 113);
+            color: var(--primary-color);
+            border: 1px solid var(--success-color);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover,
+        .footer-social a:focus {
+            background-color: var(--success-color);
+            color: white;
+            outline: none;
+        }
+
+        .footer-copyright {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+           Breakpoint: 768px for tablet/desktop
+           ======================================== */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: var(--spacing-lg) var(--spacing-sm);
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background-color: white;
+                padding: var(--spacing-md);
+                gap: var(--spacing-md);
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: var(--shadow-md);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: var(--spacing-xl) var(--spacing-sm);
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .skill-chips {
+                gap: var(--spacing-xs);
+            }
+
+            .footer-social {
+                gap: var(--spacing-md);
+            }
+
+            footer {
+                padding: var(--spacing-lg) var(--spacing-sm);
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            h3 {
+                font-size: 1.05rem;
+            }
+
+            main {
+                padding: 0 var(--spacing-sm);
+            }
+
+            section {
+                padding: var(--spacing-lg) var(--spacing-sm);
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .experience-item,
+            .education-item,
+            .certification-item,
+            .about-content {
+                padding: var(--spacing-md);
+            }
+
+            .skill-chip {
+                font-size: 0.85rem;
+                padding: var(--spacing-xs) var(--spacing-sm);
+            }
+        }
+
+        /* ========================================
+           ACCESSIBILITY & FOCUS STATES
+           ======================================== */
+        *:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* Skip to main content link */
+        .skip-to-main {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: var(--spacing-sm);
+            text-decoration: none;
+            border-radius: var(--radius);
+            z-index: 200;
+        }
+
+        .skip-to-main:focus {
+            top: 0;
+        }
+    </style>
 </head>
 <body>
-    <div id="header">
-        <div class="container">
-            <nav>
-                
-            </nav>
-        </div>
-    </div>
+    <a href="#main" class="skip-to-main">Skip to main content</a>
+
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <nav>
+            <a href="#" class="nav-brand">Renu Mp</a>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main">
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Renu Mp</h1>
     
+                <p class="hero-description">Dedicated to creating solutions for solving problems and increasing the growth of an organisation through leadership and technical expertise in cloud infrastructure and system administration.</p>
+                
+                <div class="hero-contact">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <a href="mailto:renump7@gmail.com">renump7@gmail.com</a>
+                        
+                    </div>
+                    
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <a href="tel:+917306771572">+917306771572</a>
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <a href="https://www.linkedin.com/feed/" class="btn btn-primary" rel="noopener noreferrer" target="_blank">
+                        LinkedIn Profile
+                    </a>
+            
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <h2>About</h2>
+            <div class="about-content">
+                <p>Dedicated to creating solution for solving problems as well as increasing the growth of an organisation through leadership. Experience in effective management of IT infrastructure projects for new facilities in system administration, installation, configuration.</p>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>programming skill</h3>
+                    <div class="skill-chips">
+                        <span class="skill-chip">java</span>
+                        <span class="skill-chip">css</span>
+                        <span class="skill-chip">c</span>
+                        <span class="skill-chip">c++</span>
+                        <span class="skill-chip">html</span>
+                        <span class="skill-chip">python</span>
+                        <span class="skill-chip">django</span>
+                        <span class="skill-chip">sql</span>
+                        <span class="skill-chip">MERN Stack</span>
+
+                    
+                    </div>
+                </div>
+
+            
+
+                <div class="skill-category">
+                    <h3>Operating Systems & Infrastructure</h3>
+                    <div class="skill-chips">
+                        <span class="skill-chip">android</span>
+                        <span class="skill-chip">windows</span>
+                        <span class="skill-chip">linux</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Web Servers</h3>
+                    <div class="skill-chips">
+                        <span class="skill-chip">Apache</span>
+                        <span class="skill-chip">django</span>
+                        <span class="skill-chip">flask</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE SECTION -->
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            <article class="experience-item">
+                <div class="experience-header">
+                    <div class="experience-title">python Trainee</div>
+                    <div class="experience-company">Mashup stack</div>
+                    <div class="experience-duration">2024 - Present | Ernakulam palarivattom, India</div>
+                </div>
+                
+                <h4 style="color: var(--text-dark); font-size: 0.95rem; margin-bottom: var(--spacing-sm);">Key Responsibilities:</h4>
+                <ul class="experience-list">
+                    <li>college project Office bill management and tracking sysytem</li>
+                    <li>Bike showroom frontend project.</li>
+                    <li>food delivery website using MERN stack.</li>
+            
+          
+                </ul>
+
+    
+            </article>
+        </section>
+
+        <!-- EDUCATION SECTION -->
+        <section id="education">
+            <h2>Education</h2>
+            
+            <article class="education-item">
+                <div class="education-degree">Bachelor of Computer Applications</div>
+                <div class="education-institution">keral university</div>
+                <div class="education-period">2020 - 2023</div>
+                <div class="education-subtitle">Focus: full stack webdevelopment</div>
+            </article>
+
+            <article class="education-item">
+                <div class="education-degree">HSC (Computer Science)</div>
+                <div class="education-institution">Central Board of Secondary Education</div>
+                <div class="education-period">2018 -2020</div>
+            </article>
+
+            <h3 style="margin-top: var(--spacing-xl); margin-bottom: var(--spacing-lg); color: var(--text-dark);">Certifications & Courses</h3>
+
+            <article class="certification-item">
+                <ul class="certification-list">
+                    <li>python django</li>
+                    <li>digital marketing</li>
+                    
+                </ul>
+            </article>
+        </section>
+    </main>
+
+    <!-- FOOTER & CONTACT -->
+    <footer id="contact">
+        <div class="footer-contact">
+            <h2 style="margin-bottom: var(--spacing-lg);">Get in Touch</h2>
+           <div class="footer-contact-item">
+    <div class="footer-contact">
+    <h2 style="margin-bottom: var(--spacing-lg);">Get in Touch</h2>
+    <div class="footer-contact-item">
+        <a href="mailto:renump7@gmail.com" class="footer-contact-label">
+            EMAIL
+        </a>
+    </div>
+</div>
+
+    </a>
+</div>
+
+            
+            
+           <div class="footer-contact-item">
+    <a href="http://github.com/" target="_blank">
+        <div class="footer-contact-label">GitHub</div>
+    </a>
+</div>
+
+
+
+            <div class="footer-contact-item">
+                <div class="footer-contact-label">PHONE</div>
+                <a href="tel:+7306771572" class="footer-contact-value">+91 7306771572</a>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.linkedin.com/feed/" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn">
+                in
+            </a>
+        </div>
+
+        <div class="footer-copyright">
+            <p>&copy; 2025 Renu Mp. All rights reserved.</p>
+            <p>Built with ❤ — HTML & CSS</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        navToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('active');
+            navToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
 </body>
 </html>
